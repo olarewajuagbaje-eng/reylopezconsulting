@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Fundraising Capacity Expansion System | Pitch Deck</title>
+<title>Fundraising Capacity Expansion System | Digital Proposal</title>
 <style>
   /* ---------- RESET & BASE ---------- */
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -11,12 +11,12 @@
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background:
-      radial-gradient(1200px 600px at 10% -10%, rgba(56,189,248,0.15), transparent 60%),
-      radial-gradient(900px 500px at 110% 20%, rgba(16,185,129,0.12), transparent 60%),
-      radial-gradient(800px 600px at 50% 120%, rgba(99,102,241,0.10), transparent 60%),
+      radial-gradient(1200px 600px at 10% -10%, rgba(56,189,248,0.1), transparent 60%),
+      radial-gradient(900px 500px at 110% 20%, rgba(16,185,129,0.08), transparent 60%),
+      radial-gradient(800px 600px at 50% 120%, rgba(99,102,241,0.08), transparent 60%),
       #020617;
     color: #e6edf7;
-    line-height: 1.6;
+    line-height: 1.7;
     min-height: 100vh;
   }
   
@@ -32,8 +32,8 @@
   }
 
   /* ---------- LAYOUT ---------- */
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 60px 20px; position: relative; z-index: 1;}
-  section { margin-bottom: 100px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 60px 20px; position: relative; z-index: 1;}
+  section { margin-bottom: 80px; }
   
   .eyebrow {
     display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
@@ -43,51 +43,55 @@
   }
   
   h1 {
-    font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.1;
+    font-size: clamp(36px, 5vw, 56px); font-weight: 800; line-height: 1.1;
     letter-spacing: -0.03em; margin-bottom: 20px;
     background: linear-gradient(135deg, #ffffff 0%, #93c5fd 45%, #34d399 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; color: #f8fafc; letter-spacing: -0.02em; }
-  .sub { color: #94a3b8; font-size: 16px; max-width: 700px; margin-bottom: 40px; }
-
-  /* ---------- GLASS CARDS (PROBLEM & TECH STACK) ---------- */
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-  .glass {
-    background: linear-gradient(160deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-    border: 1px solid rgba(148,163,184,0.15); backdrop-filter: blur(14px);
-    padding: 24px; border-radius: 16px; transition: transform 0.25s ease, border-color 0.25s ease;
-  }
-  .glass:hover { transform: translateY(-3px); border-color: rgba(56,189,248,0.4); }
+  h2 { font-size: 28px; font-weight: 700; margin-bottom: 16px; color: #f8fafc; letter-spacing: -0.02em; border-bottom: 1px solid rgba(148,163,184,0.2); padding-bottom: 10px;}
+  h3 { font-size: 20px; font-weight: 600; color: #f8fafc; margin-top: 24px; margin-bottom: 12px; }
+  p { margin-bottom: 16px; color: #94a3b8; font-size: 15px; }
+  ul { margin-bottom: 20px; padding-left: 20px; color: #94a3b8; font-size: 15px; }
+  li { margin-bottom: 8px; }
   
-  .problem-card .icon {
-    width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
-    border-radius: 12px; background: linear-gradient(135deg, rgba(244,63,94,0.15), rgba(244,63,94,0.05));
-    border: 1px solid rgba(244,63,94,0.3); font-size: 22px; margin-bottom: 14px;
-  }
-  .problem-card h3 { color: #f8fafc; font-size: 18px; margin-bottom: 8px; }
-  .problem-card p { color: #94a3b8; font-size: 14px; }
+  .lead { font-size: 18px; color: #e2e8f0; max-width: 800px; margin-bottom: 30px; line-height: 1.6; font-weight: 300;}
+  .highlight { color: #38bdf8; font-weight: 600; }
 
-  .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-  .tech-item { display: flex; gap: 16px; align-items: flex-start; }
-  .tech-logo {
-    width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 16px; flex-shrink: 0; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  /* ---------- GLASS PANELS & TABLES ---------- */
+  .glass-panel {
+    background: linear-gradient(160deg, rgba(15,23,42,0.6), rgba(15,23,42,0.3));
+    border: 1px solid rgba(148,163,184,0.15); backdrop-filter: blur(14px);
+    padding: 30px; border-radius: 16px; margin-bottom: 30px;
   }
+  
+  .data-table {
+    width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 20px;
+    background: rgba(15,23,42,0.4); border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(148,163,184,0.2);
+  }
+  .data-table th, .data-table td { padding: 16px; text-align: left; border-bottom: 1px solid rgba(148,163,184,0.1); font-size: 14px;}
+  .data-table th { background: rgba(56,189,248,0.1); color: #38bdf8; font-weight: 600; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table td { color: #cbd5e1; }
+  .data-table td:first-child { font-weight: 500; color: #f8fafc; width: 45%;}
+
+  /* ---------- TECH STACK ---------- */
+  .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;}
+  .tech-item { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: rgba(15,23,42,0.5); border: 1px solid rgba(148,163,184,0.15); border-radius: 12px;}
+  .tech-logo { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
   .tech-logo.n8n { background: linear-gradient(135deg,#ff6d5a,#ff9472); color:#fff; }
   .tech-logo.claude { background: linear-gradient(135deg,#d97706,#fbbf24); color:#000; }
   .tech-logo.groq { background: linear-gradient(135deg,#f97316,#fb923c); color:#fff; }
   .tech-logo.airtable { background: linear-gradient(135deg,#facc15,#fde047); color:#000;}
   .tech-logo.slack { background: linear-gradient(135deg,#a855f7,#ec4899); color:#fff; }
-  
-  .tech-content h3 { color: #f8fafc; font-size: 18px; margin-bottom: 2px; }
-  .tech-content span { color: #38bdf8; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px; }
-  .tech-content p { color: #94a3b8; font-size: 13px; }
+  .tech-content h4 { color: #f8fafc; font-size: 16px; margin-bottom: 2px; }
+  .tech-content span { color: #38bdf8; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px; }
+  .tech-content p { color: #94a3b8; font-size: 13px; margin-bottom: 0;}
 
-  /* ---------- CONTROLS ---------- */
+  /* ---------- CONTROLS & DIAGRAM CANVAS ---------- */
   .controls {
     display: flex; gap: 12px; margin-bottom: 20px; align-items: center; flex-wrap: wrap;
-    background: rgba(15,23,42,0.6); padding: 16px; border-radius: 16px; border: 1px solid rgba(148,163,184,0.15);
+    background: rgba(15,23,42,0.6); padding: 16px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.15);
   }
   .btn {
     background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(16,185,129,0.1));
@@ -106,11 +110,10 @@
   }
   .toggle-group button.active { background: linear-gradient(135deg, #38bdf8, #10b981); color: #000; }
 
-  /* ---------- DIAGRAM CANVAS & CONSOLE ---------- */
   .diagram-canvas {
-    background: linear-gradient(180deg, rgba(15,23,42,0.5), rgba(2,6,23,0.8));
-    border: 1px solid rgba(148,163,184,0.15); border-radius: 24px;
-    padding: 40px 20px; overflow-x: auto;
+    background: linear-gradient(180deg, rgba(15,23,42,0.3), rgba(2,6,23,0.7));
+    border: 1px solid rgba(148,163,184,0.15); border-radius: 16px;
+    padding: 40px 20px; overflow-x: auto; margin-bottom: 40px;
   }
   .console {
     background: #050810; border: 1px solid rgba(56,189,248,0.3); border-radius: 12px;
@@ -124,8 +127,8 @@
 
   /* ---------- NODES (ANIMATED) ---------- */
   .node {
-    width: 100%; max-width: 500px; background: rgba(15,23,42,0.8); border: 1px solid rgba(148,163,184,0.2);
-    border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px;
+    width: 100%; max-width: 550px; background: rgba(15,23,42,0.9); border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 12px; padding: 20px; display: flex; align-items: center; gap: 16px;
     opacity: 0.3; transform: scale(0.95); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative; overflow: hidden;
   }
@@ -148,7 +151,7 @@
   
   .node-content { flex: 1; }
   .node-content h4 { font-size: 15px; color: #fff; margin-bottom: 4px; }
-  .node-content p { font-size: 13px; color: #94a3b8; line-height: 1.4; }
+  .node-content p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 0;}
 
   /* AI SCANNING LASER */
   .scan-laser {
@@ -166,19 +169,18 @@
   }
   .connector.flowing .pulse { animation: flowDown 0.4s linear forwards; opacity: 1; }
   @keyframes flowDown { 0% { top: -10px; } 100% { top: 35px; } }
-
   .connector.ai-flow .pulse { background: #a855f7; box-shadow: 0 0 15px #a855f7; }
   .connector.success-flow .pulse { background: #10b981; box-shadow: 0 0 15px #10b981; }
 
   /* ---------- SPOKES (PHASE 2 CRM ROUTING) ---------- */
-  .spokes-container { display: flex; width: 100%; max-width: 520px; gap: 15px; justify-content: center; position: relative; }
+  .spokes-container { display: flex; width: 100%; max-width: 550px; gap: 15px; justify-content: center; position: relative; }
   .spoke-path { position: absolute; top: -20px; height: 20px; width: 2px; background: rgba(148,163,184,0.15); }
   .spoke-path.left { left: 16.6%; border-top: 2px solid rgba(148,163,184,0.15); border-left: 2px solid rgba(148,163,184,0.15); width: 33.3%; background: transparent; }
   .spoke-path.center { left: 50%; }
   .spoke-path.right { right: 16.6%; border-top: 2px solid rgba(148,163,184,0.15); border-right: 2px solid rgba(148,163,184,0.15); width: 33.3%; background: transparent; }
   
   .spoke {
-    flex: 1; background: rgba(15,23,42,0.7); border: 1.5px solid rgba(148,163,184,0.18); border-radius: 12px;
+    flex: 1; background: rgba(15,23,42,0.8); border: 1.5px solid rgba(148,163,184,0.18); border-radius: 12px;
     padding: 14px 10px; text-align: center; color: #94a3b8; font-size: 12px; font-weight: 600;
     transition: 0.4s; position: relative;
   }
@@ -195,125 +197,167 @@
   .spoke.target.flowing .spoke-pulse { animation: spokeDrop 0.4s linear forwards; opacity: 1; }
   @keyframes spokeDrop { 0% { top: -20px; left: 50%; transform: translateX(-50%); } 100% { top: 20px; left: 50%; transform: translateX(-50%); } }
 
-  /* ---------- OUTCOMES ---------- */
-  .outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; }
-  .outcome-card { background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.2); border-radius: 16px; padding: 30px; }
-  .outcome-card h3 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; color: #34d399; margin-bottom: 8px; line-height: 1; }
-  .outcome-card p { color: #94a3b8; font-size: 14px; }
-  
-  footer { text-align: center; padding: 40px; color: #475569; font-size: 12px; border-top: 1px solid rgba(148,163,184,0.1); margin-top: 40px;}
+  /* ---------- ROI CARDS ---------- */
+  .roi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; margin-top: 30px;}
+  .roi-card { background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.2); border-radius: 16px; padding: 30px; }
+  .roi-card h3 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; color: #34d399; margin-bottom: 8px; line-height: 1; margin-top: 0;}
+  .roi-card p { color: #94a3b8; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;}
+
+  footer { text-align: center; padding: 40px; color: #475569; font-size: 13px; border-top: 1px solid rgba(148,163,184,0.1); margin-top: 40px;}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ================= HERO ================= -->
   <section>
-    <span class="eyebrow">Rey Lopez-Calderon Consulting</span>
-    <h1>Fundraising Capacity Expansion</h1>
-    <p class="sub">An always-on intelligence layer that finds hidden funding opportunities, captures field intel from voice notes, and routes it cleanly into every client's CRM — completely automated.</p>
+    <span class="eyebrow">Digital Proposal</span>
+    <h1>Fundraising Capacity Expansion System</h1>
+    <p class="lead">A Strategic Framework for Scaling Impact, Increasing Fundraising Capacity, and Reducing Administrative Burden. Prepared for Rey Lopez-Calderon.</p>
   </section>
 
-  <!-- ================= THE PROBLEM ================= -->
   <section>
-    <h2>Capacity is leaking in three places.</h2>
-    <p class="sub">Every nonprofit team you work with is bleeding hours on the same three issues. Here is what we are fixing.</p>
-    <div class="grid-3">
-      <div class="glass problem-card">
-        <div class="icon">🕵️</div>
-        <h3>Missing hidden RFPs</h3>
-        <p>Foundation portals and grant boards publish faster than humans can monitor them. Real opportunities expire unseen.</p>
-      </div>
-      <div class="glass problem-card">
-        <div class="icon">📊</div>
-        <h3>Manual donor spreadsheet updates</h3>
-        <p>Field staff text screenshots and voice memos. Someone re-types them into a spreadsheet. Errors compound weekly.</p>
-      </div>
-      <div class="glass problem-card">
-        <div class="icon">🧩</div>
-        <h3>Siloed team information</h3>
-        <p>Warm intros, prior conversations, and donor history live in one person's inbox — invisible to the rest of the team.</p>
-      </div>
+    <div class="glass-panel">
+      <h2>Cover Letter</h2>
+      <p>Rey,</p>
+      <p>After our conversation, I spent time thinking about the challenges you described and the opportunity to create a more scalable fundraising capacity framework for both your consultancy and the organizations you serve.</p>
+      <p>This proposal outlines what I believe is the most practical path forward, beginning with a pilot focused on your own consulting pipeline and expanding into a repeatable system that can support future client engagements.</p>
+      <p>I look forward to discussing it further and refining it together.</p>
+      <p>Best regards,<br><span style="color: #f8fafc; font-weight: 600;">Victoria Aworiwo</span><br>Nonprofit Technology & Operations Consultant</p>
+    </div>
+
+    <h2>Executive Summary</h2>
+    <p>Over the last 25 years, you have helped nonprofit organizations build stronger fundraising programs, secure critical funding, and expand their impact. The organizations you serve are doing extraordinary work with very limited resources.</p>
+    <p>The challenge is not talent. It is not commitment. <span class="highlight">It is capacity.</span></p>
+    <p>A five-person team cannot do the work of ten people without the right systems. And yet, that is exactly what is expected of the small nonprofits you support. Staff members wear five hats at once. Executive Directors are calling donors, updating spreadsheets, researching foundations, writing grants, and taking out the trash.</p>
+    
+    <div class="glass-panel" style="margin-top: 30px;">
+      <h3 style="margin-top:0;">The Core Goal</h3>
+      <ul>
+        <li>Reduce administrative workload for nonprofit clients by 30% or more.</li>
+        <li>Create a consistent, proactive pipeline of consulting opportunities.</li>
+        <li>Build a reusable framework that deploys across multiple client organizations.</li>
+        <li>Give nonprofit leaders more time for fundraising, donor relationships, and programs.</li>
+      </ul>
     </div>
   </section>
 
-  <!-- ================= THE ENGINE ROOM ================= -->
   <section>
-    <h2>The Engine Room (Our Tech Stack)</h2>
-    <p class="sub">Five best-in-class tools, stitched together so you never have to touch them. Here is what each one actually does for you.</p>
+    <h2>Current Challenges</h2>
+    <p>This framework is based on a simple observation: The majority of fundraising delays are not caused by strategy problems. They are caused by operational bottlenecks: opportunities discovered too late, follow-ups forgotten, deadlines tracked manually, and information scattered across systems.</p>
+
+    <h3>For Your Consulting Business</h3>
+    <p>Your consultancy runs on referrals. That has produced strong relationships and meaningful work. But it also creates real vulnerability. When client volume is high, business development stops entirely. When a large engagement ends, the pipeline can run dry.</p>
+    
+    <table class="data-table">
+      <tr>
+        <th>Current State</th>
+        <th>The Impact</th>
+      </tr>
+      <tr>
+        <td>Opportunities found only through referrals</td>
+        <td>Unpredictable pipeline, feast-or-famine cycle</td>
+      </tr>
+      <tr>
+        <td>No monitoring of RFP portals or job boards</td>
+        <td>Qualified opportunities missed daily</td>
+      </tr>
+      <tr>
+        <td>Manual research when time permits during busy periods</td>
+        <td>Business development falls away during active engagements</td>
+      </tr>
+      <tr>
+        <td>No system to capture warm introductions</td>
+        <td>Network connections go underutilized</td>
+      </tr>
+    </table>
+
+    <h3>For Your Nonprofit Clients</h3>
+    <p>The organizations you work with are doing extraordinary things with very limited resources. But as you described, a staff member at a small nonprofit often wears five hats at once. That is not a time-management problem. That is a structural problem.</p>
+    
+    <div class="glass-panel">
+      <h3 style="margin-top:0; color: #ef4444;">Where Staff Time Disappears</h3>
+      <ul>
+        <li>Manually searching foundation websites and grant databases for funding opportunities.</li>
+        <li>Updating donor tracking spreadsheets after every conversation.</li>
+        <li>Remembering — or forgetting — to follow up with prospects at the right moment.</li>
+        <li>Coordinating internally about who contacted which donor and what was discussed.</li>
+        <li>Tracking application deadlines across multiple grant cycles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Vision: What Success Looks Like</h2>
+    <p>Imagine a Monday morning for one of your clients. The development director arrives to find a brief summary in her inbox. It lists eight funding opportunities identified over the weekend. Two are flagged as high priority. Three donor follow-ups are noted. The Executive Director has already been notified about a board member who may have a connection to one of the new foundations.</p>
+    <p><span class="highlight">None of this required anyone to sit down at a computer and search. It happened automatically.</span></p>
+
+    <h3 style="margin-top: 40px; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 40px;">The Engine Room (Our Tech Stack)</h3>
+    <p>This is not a technology project; it is a capacity project. However, the systems we build will run silently in the background using these five best-in-class tools:</p>
     <div class="tech-grid">
-      <div class="glass tech-item">
+      <div class="tech-item">
         <div class="tech-logo n8n">n8n</div>
         <div class="tech-content">
-          <span>The Orchestrator</span>
-          <h3>n8n</h3>
-          <p>The central nervous system. It runs 24/7 in the background, connecting all your apps and moving data securely without human intervention.</p>
+          <span>The Orchestrator</span><h4>n8n</h4>
+          <p>Runs 24/7 in the background, connecting apps and moving data securely.</p>
         </div>
       </div>
-      <div class="glass tech-item">
+      <div class="tech-item">
         <div class="tech-logo claude">C</div>
         <div class="tech-content">
-          <span>The Brain</span>
-          <h3>Claude 3.5 Sonnet</h3>
-          <p>Advanced AI that understands context. It reads messy grant proposals and extracts exactly the budgets and deadlines you need.</p>
+          <span>The Brain</span><h4>Claude 3.5 Sonnet</h4>
+          <p>Advanced AI that reads messy grant proposals and extracts budgets intelligently.</p>
         </div>
       </div>
-      <div class="glass tech-item">
+      <div class="tech-item">
         <div class="tech-logo groq">G</div>
         <div class="tech-content">
-          <span>The Translator</span>
-          <h3>Groq Whisper</h3>
-          <p>Lightning-fast audio AI. It turns your field staff's voice notes into perfect text in milliseconds.</p>
+          <span>The Translator</span><h4>Groq Whisper</h4>
+          <p>Lightning-fast audio AI to transcribe field staff's voice notes in milliseconds.</p>
         </div>
       </div>
-      <div class="glass tech-item">
+      <div class="tech-item">
         <div class="tech-logo airtable">A</div>
         <div class="tech-content">
-          <span>The Memory</span>
-          <h3>Airtable</h3>
-          <p>A visual database that acts as the system's memory, ensuring we never process duplicate leads and tracking your network.</p>
+          <span>The Memory</span><h4>Airtable</h4>
+          <p>A relational database ensuring we never process duplicate leads.</p>
         </div>
       </div>
-      <div class="glass tech-item">
+      <div class="tech-item">
         <div class="tech-logo slack">#</div>
         <div class="tech-content">
-          <span>The Delivery</span>
-          <h3>Slack</h3>
-          <p>Where the results land. You get clean, ranked notifications right on your phone without logging into complex dashboards.</p>
+          <span>The Delivery</span><h4>Slack</h4>
+          <p>Where results land. You get clean, ranked notifications on your phone.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= PHASE 1 ================= -->
   <section>
-    <h2>Phase 1: Opportunity Intelligence Engine</h2>
-    <p class="sub">Watch how a raw RFP travels from a public portal, passes through AI extraction, and lands as a scored alert in your Slack.</p>
+    <h2>Phase 1: Opportunity Intelligence System</h2>
+    <p>The first phase addresses your most immediate business need: a consistent, proactive pipeline of consulting opportunities that does not depend on who happened to call this month. The system monitors dozens of sources continuously — grant portals, nonprofit job boards, government procurement listings, and foundation websites.</p>
+    <p>Every potential opportunity is evaluated against your specific expertise. Only the most relevant opportunities reach you. <strong>Watch how it works below:</strong></p>
 
-    <div class="controls">
+    <div class="controls" style="margin-top: 30px;">
       <button class="btn" id="p1-play">▶ Play Workflow</button>
       <button class="btn secondary" id="p1-next">Step Forward</button>
       <button class="btn secondary" id="p1-reset">↺ Reset</button>
     </div>
 
     <div class="console" id="p1-console">
-      <span class="prompt">›</span> <span>SYSTEM IDLE. Ready to hunt for RFPs.</span>
+      <span class="prompt">›</span> <span>SYSTEM IDLE. Ready to hunt for opportunities.</span>
     </div>
 
     <div class="diagram-canvas">
       <div class="flow" id="p1-flow">
-        
-        <!-- Node 0 -->
         <div class="node" id="p1-n0">
           <div class="node-icon">1</div>
           <div class="node-content">
-            <h4>The Data Hunt (RSS & XML Webhooks)</h4>
-            <p>n8n securely connects to XML RSS feeds (like Candid, Philanthropy News) and hidden JSON APIs. It physically pulls the raw code of new grants every 15 minutes.</p>
+            <h4>The Data Hunt (RSS & XML Scraping)</h4>
+            <p>n8n securely connects to XML RSS feeds (like Philanthropy News) and JSON APIs. It physically pulls the raw code of new grants and RFPs every 15 minutes.</p>
           </div>
         </div>
         <div class="connector" id="p1-c1"><div class="pulse"></div></div>
         
-        <!-- Node 1 -->
         <div class="node" id="p1-n1">
           <div class="node-icon">2</div>
           <div class="node-content">
@@ -323,45 +367,42 @@
         </div>
         <div class="connector" id="p1-c2"><div class="pulse"></div></div>
 
-        <!-- Node 2 (AI) -->
         <div class="node ai" id="p1-n2">
           <div class="scan-laser"></div>
           <div class="node-icon">🧠</div>
           <div class="node-content">
             <h4>Claude 3.5 Sonnet (AI Parsing)</h4>
-            <p>The raw HTML of the RFP is sent to Claude. The AI reads the page, finds the hidden budget limits, calculates the deadline, and scores it 1-10 based on Rey's criteria.</p>
+            <p>The raw HTML of the RFP is sent to Claude. The AI reads the page, finds the hidden budget limits, calculates the deadline, and scores it 1-10 based on your consulting criteria.</p>
           </div>
         </div>
         <div class="connector ai-flow" id="p1-c3"><div class="pulse"></div></div>
 
-        <!-- Node 3 -->
         <div class="node" id="p1-n3">
           <div class="node-icon">4</div>
           <div class="node-content">
             <h4>Network Matrix Mapping</h4>
-            <p>The extracted Foundation Name is cross-referenced via API against Rey's Rolodex in Airtable to see if a past client or Board Member can provide a warm intro.</p>
+            <p>The extracted Foundation Name is cross-referenced via API against your Rolodex in Airtable to see if a past client or Board Member can provide a warm intro.</p>
           </div>
         </div>
         <div class="connector success-flow" id="p1-c4"><div class="pulse"></div></div>
 
-        <!-- Node 4 -->
         <div class="node success" id="p1-n4">
           <div class="node-icon">📬</div>
           <div class="node-content">
             <h4>Slack Delivery</h4>
-            <p>The JSON data is beautifully formatted into a Slack Block Kit message. A 9/10 Lead with a "Warm Intro Available" tag hits Rey's phone.</p>
+            <p>The JSON data is beautifully formatted into a daily briefing. A 9/10 Lead with a "Warm Intro Available" tag hits your phone without manual research.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= PHASE 2 ================= -->
   <section>
-    <h2>Phase 2: Hub-and-Spoke CRM Router</h2>
-    <p class="sub">How field staff log notes without spreadsheets. The router automatically pushes the data to the correct client's database.</p>
+    <h2>Phase 2: Fundraising Capacity Framework</h2>
+    <p>Once Phase 1 is validated, the same foundational approach is extended to your nonprofit clients. The framework is built to be universal in logic but flexible in delivery, meaning the same system can serve a community health organization in one city and a voting rights campaign in another.</p>
+    <p>Your clients use different tools. Some use GoHighLevel, some use Salesforce, some use Spreadsheets. The framework routes information to the right destination automatically. <strong>Toggle a client below to see the dynamic routing in action:</strong></p>
 
-    <div class="controls">
+    <div class="controls" style="margin-top: 30px;">
       <button class="btn" id="p2-play">▶ Play Workflow</button>
       <button class="btn secondary" id="p2-next">Step Forward</button>
       <button class="btn secondary" id="p2-reset">↺ Reset</button>
@@ -380,36 +421,31 @@
     <div class="diagram-canvas">
       <div class="flow" id="p2-flow">
         
-        <!-- Node 0 -->
         <div class="node" id="p2-n0">
           <div class="node-icon">🎙️</div>
-          <div class="node-content"><h4>Audio Webhook</h4><p>Field staff records voice note in the car after a donor meeting.</p></div>
+          <div class="node-content"><h4>Audio Webhook</h4><p>After a donor interaction, field staff send a voice message to a custom webhook instead of opening a spreadsheet.</p></div>
         </div>
         <div class="connector" id="p2-c1"><div class="pulse"></div></div>
 
-        <!-- Node 1 -->
         <div class="node" id="p2-n1">
           <div class="node-icon">⚡</div>
-          <div class="node-content"><h4>Groq Whisper</h4><p>The audio file is pushed to Groq. It translates audio to perfect text in milliseconds.</p></div>
+          <div class="node-content"><h4>Groq Whisper</h4><p>The audio file is pushed to Groq. It translates the voice notes to perfect text in milliseconds.</p></div>
         </div>
         <div class="connector" id="p2-c2"><div class="pulse"></div></div>
 
-        <!-- Node 2 (AI) -->
         <div class="node ai" id="p2-n2">
           <div class="scan-laser"></div>
           <div class="node-icon">🧠</div>
-          <div class="node-content"><h4>The Extractor (Claude)</h4><p>Claude reads the paragraph and outputs a strict JSON payload (Donor Name, Amount, Action Items).</p></div>
+          <div class="node-content"><h4>The Extractor (Claude)</h4><p>Claude reads the paragraph and outputs a strict JSON payload: what was discussed, what was promised, and when to follow up.</p></div>
         </div>
         <div class="connector ai-flow" id="p2-c3"><div class="pulse"></div></div>
 
-        <!-- Node 3 -->
         <div class="node" id="p2-n3">
           <div class="node-icon">🔀</div>
-          <div class="node-content"><h4>The Hub Router</h4><p>n8n reads the incoming Client ID, fetches their specific API keys, and selects the correct destination path.</p></div>
+          <div class="node-content"><h4>The Hub Router</h4><p>n8n reads the incoming Client ID, fetches their specific API keys from the database, and dynamically selects the correct destination path.</p></div>
         </div>
         <div class="connector" style="height: 30px; background: transparent;"></div>
         
-        <!-- Node 4 (Spokes) -->
         <div class="spokes-container" id="p2-spokes">
           <div class="spoke-path left"></div>
           <div class="spoke-path center"></div>
@@ -431,32 +467,81 @@
 
         <div class="connector success-flow" id="p2-c4" style="margin-top: 15px;"><div class="pulse"></div></div>
 
-        <!-- Node 5 -->
         <div class="node success" id="p2-n5">
           <div class="node-icon">✅</div>
-          <div class="node-content"><h4>Slack Confirmation</h4><p>The client's internal team is notified that a pledge was successfully logged in their CRM.</p></div>
+          <div class="node-content"><h4>Confirmation & Reminders</h4><p>The client's team is notified that a pledge was logged, and automated follow-up reminders are scheduled.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= OUTCOMES ================= -->
   <section>
-    <h2>The ROI, on day one.</h2>
-    <div class="outcomes">
-      <div class="glass outcome-card">
-        <h3>15+ hrs</h3><p>SAVED PER WEEK, PER CLIENT</p>
+    <h2>Phase 3: Capacity Assessment Platform</h2>
+    <p>This section describes what may ultimately be the most valuable component of the entire engagement. You already conduct organizational assessments as part of your consulting work. The Capacity Assessment Platform takes that 25-year expertise and systematizes it so that it can be delivered consistently, quickly, and at scale.</p>
+    
+    <div class="glass-panel">
+      <h3 style="margin-top:0;">How It Works: The Consulting Product</h3>
+      <ol style="margin-left: 20px; color: #94a3b8; font-size: 15px; line-height: 1.8;">
+        <li>New client completes a 20-minute structured assessment.</li>
+        <li>System analyzes the responses and produces a customized capacity report within 24 hours.</li>
+        <li>You receive a bottleneck analysis identifying where administrative work is consuming the most staff time.</li>
+        <li>You review and present the findings in a focused strategy session, which naturally leads to a proposal for systems implementation.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Expected Outcomes</h2>
+    <p>Every element of this proposal is grounded in tangible, measurable results. Consider a typical nonprofit client organization: five staff members, each spending roughly ten hours per week on administrative fundraising tasks.</p>
+    <p>That is 50 hours per week consumed by work that, in many cases, does not directly move the fundraising needle.</p>
+
+    <table class="data-table">
+      <tr>
+        <th>Metric</th>
+        <th>Calculation</th>
+      </tr>
+      <tr>
+        <td>Current Admin Burden</td>
+        <td>5 staff × 10 hours/week = 50 hours/week</td>
+      </tr>
+      <tr>
+        <td>System Impact</td>
+        <td>30% reduction in administrative work</td>
+      </tr>
+      <tr>
+        <td><span style="color: #34d399; font-weight: bold;">Total Time Recovered</span></td>
+        <td><span style="color: #34d399; font-weight: bold;">15 hours/week = 60 hours/month = 720 hours/year</span></td>
+      </tr>
+    </table>
+
+    <p>That is the equivalent of adding a part-time staff member to your fundraising capacity. Those recovered hours shift toward the work that matters most: cultivating donor relationships, writing stronger proposals, and delivering on program commitments.</p>
+
+    <div class="roi-grid">
+      <div class="roi-card">
+        <h3>15+ hrs</h3><p>SAVED WEEKLY, PER CLIENT</p>
       </div>
-      <div class="glass outcome-card">
-        <h3>0</h3><p>MANUAL DATA ENTRY TASKS</p>
+      <div class="roi-card">
+        <h3>0</h3><p>MANUAL DATA ENTRY</p>
       </div>
-      <div class="glass outcome-card">
-        <h3>∞</h3><p>SCALABLE TO INFINITE CLIENTS</p>
+      <div class="roi-card">
+        <h3>∞</h3><p>INFINITE SCALABILITY</p>
       </div>
     </div>
   </section>
 
-  <footer>Prepared for Rey Lopez-Calderon Consulting | Systems Blueprint</footer>
+  <section>
+    <h2>Pilot Recommendation & Timeline</h2>
+    <p>The right place to begin is with a focused pilot: the Opportunity Intelligence System described in Phase 1. The logic is simple: it solves a problem you feel directly and immediately, does not require client involvement, and delivers a concrete result within the first few weeks of implementation.</p>
+    
+    <div class="glass-panel" style="margin-top: 30px;">
+      <h3 style="margin-top:0;">Conclusion</h3>
+      <p style="margin-bottom: 12px;">The organizations you work with are underfunded, understaffed, and doing work that matters. The challenge they face is not a lack of commitment or talent. It is a lack of capacity. And capacity, unlike talent, can be built.</p>
+      <p style="margin-bottom: 12px;">This is not a technology initiative. It is a fundraising capacity initiative. The technology is simply the mechanism. What matters is that the organizations you care about get more time, more opportunity, and better results.</p>
+      <p style="margin-bottom: 0;">I look forward to the next conversation.</p>
+    </div>
+  </section>
+
+  <footer>Prepared for Rey Lopez-Calderon Consulting | Digital Proposal Document</footer>
 </div>
 
 <script>
@@ -580,15 +665,4 @@
   document.getElementById('p2-reset').onclick = resetP2;
 
   // CRM Toggle Logic
-  document.querySelectorAll('.toggle-group button').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('.toggle-group button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentCrm = btn.dataset.crm;
-      document.getElementById('p2-client-label').innerText = crmNames[currentCrm];
-      resetP2();
-    };
-  });
-</script>
-</body>
-</html>
+  document.querySelectorAll('.toggle-group button').forEach(btn =>
