@@ -127,7 +127,7 @@
 
   /* ---------- NODES (ANIMATED) ---------- */
   .node {
-    width: 100%; max-width: 550px; background: rgba(15,23,42,0.9); border: 1px solid rgba(148,163,184,0.2);
+    width: 100%; max-width: 600px; background: rgba(15,23,42,0.9); border: 1px solid rgba(148,163,184,0.2);
     border-radius: 12px; padding: 20px; display: flex; align-items: center; gap: 16px;
     opacity: 0.3; transform: scale(0.95); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative; overflow: hidden;
@@ -150,7 +150,7 @@
   .node.success.active .node-icon { background: #10b981; border-color: #10b981; color: #000; }
   
   .node-content { flex: 1; }
-  .node-content h4 { font-size: 15px; color: #fff; margin-bottom: 4px; }
+  .node-content h4 { font-size: 15px; color: #fff; margin-bottom: 6px; }
   .node-content p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 0;}
 
   /* AI SCANNING LASER */
@@ -162,13 +162,13 @@
   @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
 
   /* ---------- CONNECTORS & DATA PULSES ---------- */
-  .connector { width: 2px; height: 35px; background: rgba(148,163,184,0.15); position: relative; margin: 0 auto; }
+  .connector { width: 2px; height: 40px; background: rgba(148,163,184,0.15); position: relative; margin: 0 auto; }
   .pulse {
     position: absolute; top: 0; left: -3px; width: 8px; height: 16px;
     background: #38bdf8; border-radius: 10px; box-shadow: 0 0 15px #38bdf8; opacity: 0;
   }
   .connector.flowing .pulse { animation: flowDown 0.4s linear forwards; opacity: 1; }
-  @keyframes flowDown { 0% { top: -10px; } 100% { top: 35px; } }
+  @keyframes flowDown { 0% { top: -10px; } 100% { top: 40px; } }
   .connector.ai-flow .pulse { background: #a855f7; box-shadow: 0 0 15px #a855f7; }
   .connector.success-flow .pulse { background: #10b981; box-shadow: 0 0 15px #10b981; }
 
@@ -209,12 +209,14 @@
 <body>
 <div class="wrap">
 
+  <!-- ================= HERO ================= -->
   <section>
     <span class="eyebrow">Digital Proposal</span>
     <h1>Fundraising Capacity Expansion System</h1>
     <p class="lead">A Strategic Framework for Scaling Impact, Increasing Fundraising Capacity, and Reducing Administrative Burden. Prepared for Rey Lopez-Calderon.</p>
   </section>
 
+  <!-- ================= COVER LETTER & EXEC SUMMARY ================= -->
   <section>
     <div class="glass-panel">
       <h2>Cover Letter</h2>
@@ -222,7 +224,7 @@
       <p>After our conversation, I spent time thinking about the challenges you described and the opportunity to create a more scalable fundraising capacity framework for both your consultancy and the organizations you serve.</p>
       <p>This proposal outlines what I believe is the most practical path forward, beginning with a pilot focused on your own consulting pipeline and expanding into a repeatable system that can support future client engagements.</p>
       <p>I look forward to discussing it further and refining it together.</p>
-      <p>Best regards,<br><span style="color: #f8fafc; font-weight: 600;">Victoria Aworiwo</span><br>Nonprofit Technology & Operations Consultant</p>
+      <p>Best regards,</p>
     </div>
 
     <h2>Executive Summary</h2>
@@ -241,6 +243,7 @@
     </div>
   </section>
 
+  <!-- ================= CURRENT CHALLENGES ================= -->
   <section>
     <h2>Current Challenges</h2>
     <p>This framework is based on a simple observation: The majority of fundraising delays are not caused by strategy problems. They are caused by operational bottlenecks: opportunities discovered too late, follow-ups forgotten, deadlines tracked manually, and information scattered across systems.</p>
@@ -286,6 +289,7 @@
     </div>
   </section>
 
+  <!-- ================= VISION & ENGINE ROOM ================= -->
   <section>
     <h2>Vision: What Success Looks Like</h2>
     <p>Imagine a Monday morning for one of your clients. The development director arrives to find a brief summary in her inbox. It lists eight funding opportunities identified over the weekend. Two are flagged as high priority. Three donor follow-ups are noted. The Executive Director has already been notified about a board member who may have a connection to one of the new foundations.</p>
@@ -332,9 +336,11 @@
     </div>
   </section>
 
+  <!-- ================= PHASE 1: ANIMATION ================= -->
   <section>
     <h2>Phase 1: Opportunity Intelligence System</h2>
-    <p>The first phase addresses your most immediate business need: a consistent, proactive pipeline of consulting opportunities that does not depend on who happened to call this month. The system monitors dozens of sources continuously — grant portals, nonprofit job boards, government procurement listings, and foundation websites.</p>
+    <p>The first phase addresses your most immediate business need: a consistent, proactive pipeline of consulting opportunities. The system monitors dozens of sources continuously — grant portals, nonprofit job boards, government procurement listings, and foundation websites.</p>
+    <p><strong>Technical Deep Dive:</strong> We don't just "scrape" websites. The `n8n` workflow uses an <strong>RSS Feed Node</strong> to securely subscribe to Foundation Center and Grants.gov XML feeds. Every 15 minutes, the node pulls the raw XML code, instantly parses it into clean JSON data (separating the title, description, and URL), and passes it down the pipeline for processing.</p>
     <p>Every potential opportunity is evaluated against your specific expertise. Only the most relevant opportunities reach you. <strong>Watch how it works below:</strong></p>
 
     <div class="controls" style="margin-top: 30px;">
@@ -349,44 +355,49 @@
 
     <div class="diagram-canvas">
       <div class="flow" id="p1-flow">
-        <div class="node" id="p1-n0">
+        <!-- Node 0 -->
+        <div class="node">
           <div class="node-icon">1</div>
           <div class="node-content">
-            <h4>The Data Hunt (RSS & XML Scraping)</h4>
-            <p>n8n securely connects to XML RSS feeds (like Philanthropy News) and JSON APIs. It physically pulls the raw code of new grants and RFPs every 15 minutes.</p>
+            <h4>The Data Hunt (RSS & XML Parsing)</h4>
+            <p>n8n securely connects to XML RSS feeds and JSON APIs. It physically pulls the raw code of new grants every 15 minutes and converts the XML arrays into structured JSON.</p>
           </div>
         </div>
-        <div class="connector" id="p1-c1"><div class="pulse"></div></div>
+        <div class="connector"><div class="pulse"></div></div>
         
-        <div class="node" id="p1-n1">
+        <!-- Node 1 -->
+        <div class="node">
           <div class="node-icon">2</div>
           <div class="node-content">
             <h4>The Bouncer (Airtable Memory)</h4>
-            <p>n8n generates an MD5 cryptographic hash of the RFP title. It queries Airtable. If the hash exists, it rejects it. If it's new, it passes it forward.</p>
+            <p>n8n generates an MD5 cryptographic hash of the RFP title. It queries Airtable. If the hash exists, it rejects it. If it's new, it saves the hash and passes the data forward.</p>
           </div>
         </div>
-        <div class="connector" id="p1-c2"><div class="pulse"></div></div>
+        <div class="connector"><div class="pulse"></div></div>
 
-        <div class="node ai" id="p1-n2">
+        <!-- Node 2 (AI) -->
+        <div class="node ai">
           <div class="scan-laser"></div>
           <div class="node-icon">🧠</div>
           <div class="node-content">
             <h4>Claude 3.5 Sonnet (AI Parsing)</h4>
-            <p>The raw HTML of the RFP is sent to Claude. The AI reads the page, finds the hidden budget limits, calculates the deadline, and scores it 1-10 based on your consulting criteria.</p>
+            <p>The parsed JSON text is sent to Claude. The AI reads the context, finds hidden budget limits, calculates the deadline, and scores it 1-10 based on your consulting criteria.</p>
           </div>
         </div>
-        <div class="connector ai-flow" id="p1-c3"><div class="pulse"></div></div>
+        <div class="connector ai-flow"><div class="pulse"></div></div>
 
-        <div class="node" id="p1-n3">
+        <!-- Node 3 -->
+        <div class="node">
           <div class="node-icon">4</div>
           <div class="node-content">
             <h4>Network Matrix Mapping</h4>
             <p>The extracted Foundation Name is cross-referenced via API against your Rolodex in Airtable to see if a past client or Board Member can provide a warm intro.</p>
           </div>
         </div>
-        <div class="connector success-flow" id="p1-c4"><div class="pulse"></div></div>
+        <div class="connector success-flow"><div class="pulse"></div></div>
 
-        <div class="node success" id="p1-n4">
+        <!-- Node 4 -->
+        <div class="node success">
           <div class="node-icon">📬</div>
           <div class="node-content">
             <h4>Slack Delivery</h4>
@@ -397,17 +408,18 @@
     </div>
   </section>
 
+  <!-- ================= PHASE 2: ANIMATION ================= -->
   <section>
     <h2>Phase 2: Fundraising Capacity Framework</h2>
     <p>Once Phase 1 is validated, the same foundational approach is extended to your nonprofit clients. The framework is built to be universal in logic but flexible in delivery, meaning the same system can serve a community health organization in one city and a voting rights campaign in another.</p>
-    <p>Your clients use different tools. Some use GoHighLevel, some use Salesforce, some use Spreadsheets. The framework routes information to the right destination automatically. <strong>Toggle a client below to see the dynamic routing in action:</strong></p>
+    <p>Your clients use different tools. Some use GoHighLevel, some use Salesforce, some use Spreadsheets. The framework dynamically routes information to the right destination automatically using an n8n Hub Router. <strong>Toggle a client below to see the dynamic routing in action:</strong></p>
 
     <div class="controls" style="margin-top: 30px;">
       <button class="btn" id="p2-play">▶ Play Workflow</button>
       <button class="btn secondary" id="p2-next">Step Forward</button>
       <button class="btn secondary" id="p2-reset">↺ Reset</button>
       
-      <div class="toggle-group">
+      <div class="toggle-group" id="p2-toggle">
         <button data-crm="ghl" class="active">GoHighLevel</button>
         <button data-crm="sf">Salesforce</button>
         <button data-crm="sheets">Google Sheets</button>
@@ -421,32 +433,48 @@
     <div class="diagram-canvas">
       <div class="flow" id="p2-flow">
         
-        <div class="node" id="p2-n0">
+        <!-- Node 0 -->
+        <div class="node">
           <div class="node-icon">🎙️</div>
-          <div class="node-content"><h4>Audio Webhook</h4><p>After a donor interaction, field staff send a voice message to a custom webhook instead of opening a spreadsheet.</p></div>
+          <div class="node-content">
+            <h4>Audio Webhook</h4>
+            <p>After a donor interaction, field staff send a voice message to a custom webhook endpoint instead of opening a spreadsheet.</p>
+          </div>
         </div>
-        <div class="connector" id="p2-c1"><div class="pulse"></div></div>
+        <div class="connector"><div class="pulse"></div></div>
 
-        <div class="node" id="p2-n1">
+        <!-- Node 1 -->
+        <div class="node">
           <div class="node-icon">⚡</div>
-          <div class="node-content"><h4>Groq Whisper</h4><p>The audio file is pushed to Groq. It translates the voice notes to perfect text in milliseconds.</p></div>
+          <div class="node-content">
+            <h4>Groq Whisper</h4>
+            <p>The audio file is pushed to Groq. It translates the voice notes to perfect text in milliseconds using ultra-fast inference.</p>
+          </div>
         </div>
-        <div class="connector" id="p2-c2"><div class="pulse"></div></div>
+        <div class="connector"><div class="pulse"></div></div>
 
-        <div class="node ai" id="p2-n2">
+        <!-- Node 2 (AI) -->
+        <div class="node ai">
           <div class="scan-laser"></div>
           <div class="node-icon">🧠</div>
-          <div class="node-content"><h4>The Extractor (Claude)</h4><p>Claude reads the paragraph and outputs a strict JSON payload: what was discussed, what was promised, and when to follow up.</p></div>
+          <div class="node-content">
+            <h4>The Extractor (Claude)</h4>
+            <p>Claude reads the paragraph and outputs a strict JSON payload: Donor Name, Pledge Amount, and Follow-up Date.</p>
+          </div>
         </div>
-        <div class="connector ai-flow" id="p2-c3"><div class="pulse"></div></div>
+        <div class="connector ai-flow"><div class="pulse"></div></div>
 
-        <div class="node" id="p2-n3">
+        <!-- Node 3 -->
+        <div class="node">
           <div class="node-icon">🔀</div>
-          <div class="node-content"><h4>The Hub Router</h4><p>n8n reads the incoming Client ID, fetches their specific API keys from the database, and dynamically selects the correct destination path.</p></div>
+          <div class="node-content">
+            <h4>The Hub Router</h4>
+            <p>n8n reads the incoming Client ID, fetches their specific API keys from the database, and dynamically selects the correct destination path.</p>
+          </div>
         </div>
-        <div class="connector" style="height: 30px; background: transparent;"></div>
         
-        <div class="spokes-container" id="p2-spokes">
+        <!-- Node 4 (Spokes) -->
+        <div class="spokes-container">
           <div class="spoke-path left"></div>
           <div class="spoke-path center"></div>
           <div class="spoke-path right"></div>
@@ -465,16 +493,21 @@
           </div>
         </div>
 
-        <div class="connector success-flow" id="p2-c4" style="margin-top: 15px;"><div class="pulse"></div></div>
+        <div class="connector success-flow" style="margin-top: 15px;"><div class="pulse"></div></div>
 
-        <div class="node success" id="p2-n5">
+        <!-- Node 5 -->
+        <div class="node success">
           <div class="node-icon">✅</div>
-          <div class="node-content"><h4>Confirmation & Reminders</h4><p>The client's team is notified that a pledge was logged, and automated follow-up reminders are scheduled.</p></div>
+          <div class="node-content">
+            <h4>Confirmation & Reminders</h4>
+            <p>The client's team is notified via Slack that a pledge was logged in their specific CRM, and automated follow-up tasks are scheduled.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ================= PHASE 3 ================= -->
   <section>
     <h2>Phase 3: Capacity Assessment Platform</h2>
     <p>This section describes what may ultimately be the most valuable component of the entire engagement. You already conduct organizational assessments as part of your consulting work. The Capacity Assessment Platform takes that 25-year expertise and systematizes it so that it can be delivered consistently, quickly, and at scale.</p>
@@ -490,6 +523,7 @@
     </div>
   </section>
 
+  <!-- ================= EXPECTED OUTCOMES ================= -->
   <section>
     <h2>Expected Outcomes</h2>
     <p>Every element of this proposal is grounded in tangible, measurable results. Consider a typical nonprofit client organization: five staff members, each spending roughly ten hours per week on administrative fundraising tasks.</p>
@@ -529,6 +563,7 @@
     </div>
   </section>
 
+  <!-- ================= PILOT & CONCLUSION ================= -->
   <section>
     <h2>Pilot Recommendation & Timeline</h2>
     <p>The right place to begin is with a focused pilot: the Opportunity Intelligence System described in Phase 1. The logic is simple: it solves a problem you feel directly and immediately, does not require client involvement, and delivers a concrete result within the first few weeks of implementation.</p>
@@ -546,54 +581,69 @@
 
 <script>
   // ================= PHASE 1 LOGIC =================
+  const p1Nodes = document.querySelectorAll('#p1-flow .node');
+  const p1Conns = document.querySelectorAll('#p1-flow .connector');
+  const p1Console = document.getElementById('p1-console');
+  
   const p1Logs = [
-    "Scraping XML from Foundation Center & State Portal RSS feeds...",
-    "Hashing string. Filtering out duplicate RFP records from Airtable...",
-    "<span class='ai-text'>AI Parsing HTML:</span> Perfect RevOps fit. Budget: $45K. Score: 9/10.",
+    "Executing HTTP Request: Scraping XML from Foundation Center & State Portal RSS feeds...",
+    "Hashing string. Filtering out duplicate RFP records from Airtable memory...",
+    "<span class='ai-text'>AI Parsing JSON:</span> Perfect RevOps fit. Budget: $45K. Score: 9/10.",
     "API Query to Airtable: Found Warm Intro via Board Member Maria.",
     "<span class='ok'>SUCCESS:</span> Secure Block Kit payload dispatched to Rey's Slack."
   ];
-  let p1Step = -1, p1Timer;
+  let p1Step = -1, p1Timer = null;
   
-  function p1Update() {
-    for(let i=0; i<=4; i++) {
-      document.getElementById(`p1-n${i}`).classList.remove('active', 'done');
-      if(i>0) document.getElementById(`p1-c${i}`).classList.remove('flowing');
-    }
-    for(let i=0; i<=p1Step; i++) {
-      if(i < p1Step) document.getElementById(`p1-n${i}`).classList.add('done');
-      if(i === p1Step) document.getElementById(`p1-n${i}`).classList.add('active');
-    }
-    if(p1Step >= 0) document.getElementById('p1-console').innerHTML = `<span class="prompt">›</span> ${p1Logs[p1Step]}`;
+  function p1Reset() {
+    clearInterval(p1Timer);
+    p1Step = -1;
+    p1Nodes.forEach(n => n.classList.remove('active', 'done'));
+    p1Conns.forEach(c => c.classList.remove('flowing'));
+    p1Console.innerHTML = '<span class="prompt">›</span> <span>SYSTEM IDLE. Ready to hunt for opportunities.</span>';
   }
 
   function p1Next() {
-    if (p1Step >= 4) { clearInterval(p1Timer); return; }
-    if (p1Step >= 0) {
-      document.getElementById(`p1-n${p1Step}`).classList.remove('active');
-      document.getElementById(`p1-n${p1Step}`).classList.add('done');
-      document.getElementById(`p1-c${p1Step+1}`).classList.add('flowing');
-      setTimeout(() => {
+    if (p1Step >= p1Nodes.length - 1) { 
+        clearInterval(p1Timer); 
+        return; 
+    }
+    
+    if (p1Step === -1) {
         p1Step++;
-        document.getElementById(`p1-n${p1Step}`).classList.add('active');
-        document.getElementById('p1-console').innerHTML = `<span class="prompt">›</span> ${p1Logs[p1Step]}`;
-      }, 400);
+        p1Nodes[p1Step].classList.add('active');
+        p1Console.innerHTML = `<span class="prompt">›</span> <span>${p1Logs[p1Step]}</span>`;
     } else {
-      p1Step++;
-      p1Update();
+        p1Nodes[p1Step].classList.remove('active');
+        p1Nodes[p1Step].classList.add('done');
+        if (p1Conns[p1Step]) {
+            p1Conns[p1Step].classList.add('flowing');
+        }
+        
+        setTimeout(() => {
+            p1Step++;
+            p1Nodes[p1Step].classList.add('active');
+            p1Console.innerHTML = `<span class="prompt">›</span> <span>${p1Logs[p1Step]}</span>`;
+        }, 400);
     }
   }
 
   document.getElementById('p1-next').onclick = () => { clearInterval(p1Timer); p1Next(); };
-  document.getElementById('p1-play').onclick = () => { clearInterval(p1Timer); p1Step = -1; p1Update(); p1Next(); p1Timer = setInterval(p1Next, 2500); };
-  document.getElementById('p1-reset').onclick = () => {
-    clearInterval(p1Timer); p1Step = -1; p1Update();
-    document.getElementById('p1-console').innerHTML = '<span class="prompt">›</span> SYSTEM IDLE. Ready to hunt for RFPs.';
+  document.getElementById('p1-play').onclick = () => { 
+      p1Reset(); 
+      p1Next(); 
+      p1Timer = setInterval(p1Next, 2500); 
   };
+  document.getElementById('p1-reset').onclick = p1Reset;
+
 
   // ================= PHASE 2 LOGIC =================
+  const p2Nodes = document.querySelectorAll('#p2-flow .node');
+  const p2Conns = document.querySelectorAll('#p2-flow .connector');
+  const p2Spokes = document.querySelectorAll('.spoke');
+  const p2Console = document.getElementById('p2-console');
+  
   let currentCrm = 'ghl';
-  let p2Step = -1, p2Timer;
+  let p2Step = -1, p2Timer = null;
   const crmNames = { ghl: 'GoHighLevel', sf: 'Salesforce', sheets: 'Google Sheets' };
 
   function getP2Logs() {
@@ -608,7 +658,7 @@
   }
 
   function p2UpdateSpokes() {
-    document.querySelectorAll('.spoke').forEach(s => {
+    p2Spokes.forEach(s => {
       s.classList.remove('target', 'muted', 'flowing');
       if (p2Step >= 4) {
         if (s.dataset.crm === currentCrm) s.classList.add('target');
@@ -617,52 +667,77 @@
     });
   }
 
-  function p2Update() {
-    for(let i=0; i<=5; i++) {
-      if(i!=4) document.getElementById(`p2-n${i}`).classList.remove('active', 'done');
-      if(i>0 && i!=4) document.getElementById(`p2-c${i}`).classList.remove('flowing');
-    }
-    for(let i=0; i<=p2Step; i++) {
-      if (i!=4 && i < p2Step) document.getElementById(`p2-n${i}`).classList.add('done');
-      if (i!=4 && i === p2Step) document.getElementById(`p2-n${i}`).classList.add('active');
-    }
+  function p2Reset() {
+    clearInterval(p2Timer);
+    p2Step = -1;
+    p2Nodes.forEach(n => n.classList.remove('active', 'done'));
+    p2Conns.forEach(c => c.classList.remove('flowing'));
     p2UpdateSpokes();
-    if(p2Step >= 0) document.getElementById('p2-console').innerHTML = `<span class="prompt">›</span> ${getP2Logs()[p2Step]}`;
+    p2Console.innerHTML = `<span class="prompt">›</span> <span>CLIENT: <strong style="color:#fff;">${crmNames[currentCrm]}</strong>. Awaiting input.</span>`;
   }
 
   function p2Next() {
-    if (p2Step >= 5) { clearInterval(p2Timer); return; }
-    if (p2Step >= 0) {
-      if (p2Step !== 4) {
-        document.getElementById(`p2-n${p2Step}`).classList.remove('active');
-        document.getElementById(`p2-n${p2Step}`).classList.add('done');
-      }
-      if (p2Step < 3) {
-        document.getElementById(`p2-c${p2Step+1}`).classList.add('flowing');
-        setTimeout(() => { p2Step++; document.getElementById(`p2-n${p2Step}`).classList.add('active'); document.getElementById('p2-console').innerHTML = `<span class="prompt">›</span> ${getP2Logs()[p2Step]}`; }, 400);
-      } 
-      else if (p2Step === 3) {
-        document.querySelector(`.spoke[data-crm="${currentCrm}"]`).classList.add('flowing');
-        setTimeout(() => { p2Step++; p2UpdateSpokes(); document.getElementById('p2-console').innerHTML = `<span class="prompt">›</span> ${getP2Logs()[p2Step]}`; }, 400);
-      } 
-      else if (p2Step === 4) {
-        document.getElementById('p2-c4').classList.add('flowing');
-        setTimeout(() => { p2Step++; document.getElementById('p2-n5').classList.add('active'); document.getElementById('p2-console').innerHTML = `<span class="prompt">›</span> ${getP2Logs()[p2Step]}`; }, 400);
-      }
-    } else {
-      p2Step++;
-      p2Update();
+    if (p2Step >= 5) { 
+        clearInterval(p2Timer); 
+        return; 
+    }
+    
+    if (p2Step === -1) {
+        p2Step = 0;
+        p2Nodes[0].classList.add('active');
+        p2Console.innerHTML = `<span class="prompt">›</span> <span>${getP2Logs()[0]}</span>`;
+    } 
+    else if (p2Step >= 0 && p2Step < 3) {
+        p2Nodes[p2Step].classList.remove('active');
+        p2Nodes[p2Step].classList.add('done');
+        p2Conns[p2Step].classList.add('flowing');
+        
+        setTimeout(() => {
+            p2Step++;
+            p2Nodes[p2Step].classList.add('active');
+            p2Console.innerHTML = `<span class="prompt">›</span> <span>${getP2Logs()[p2Step]}</span>`;
+        }, 400);
+    } 
+    else if (p2Step === 3) {
+        p2Nodes[3].classList.remove('active');
+        p2Nodes[3].classList.add('done');
+        const activeSpoke = document.querySelector(`.spoke[data-crm="${currentCrm}"]`);
+        if(activeSpoke) activeSpoke.classList.add('flowing');
+        
+        setTimeout(() => {
+            p2Step++;
+            p2UpdateSpokes();
+            p2Console.innerHTML = `<span class="prompt">›</span> <span>${getP2Logs()[p2Step]}</span>`;
+        }, 400);
+    } 
+    else if (p2Step === 4) {
+        p2Conns[3].classList.add('flowing');
+        setTimeout(() => {
+            p2Step++;
+            p2Nodes[4].classList.add('active');
+            p2Console.innerHTML = `<span class="prompt">›</span> <span>${getP2Logs()[p2Step]}</span>`;
+        }, 400);
     }
   }
 
   document.getElementById('p2-next').onclick = () => { clearInterval(p2Timer); p2Next(); };
-  document.getElementById('p2-play').onclick = () => { clearInterval(p2Timer); p2Step = -1; p2Update(); p2Next(); p2Timer = setInterval(p2Next, 2500); };
-  
-  function resetP2() {
-    clearInterval(p2Timer); p2Step = -1; p2Update();
-    document.getElementById('p2-console').innerHTML = `<span class="prompt">›</span> CLIENT: <strong style="color:#fff;">${crmNames[currentCrm]}</strong>. Awaiting input.`;
-  }
-  document.getElementById('p2-reset').onclick = resetP2;
+  document.getElementById('p2-play').onclick = () => { 
+      p2Reset(); 
+      p2Next(); 
+      p2Timer = setInterval(p2Next, 2500); 
+  };
+  document.getElementById('p2-reset').onclick = p2Reset;
 
   // CRM Toggle Logic
-  document.querySelectorAll('.toggle-group button').forEach(btn =>
+  document.querySelectorAll('#p2-toggle button').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#p2-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCrm = btn.dataset.crm;
+      document.getElementById('p2-client-label').innerText = crmNames[currentCrm];
+      p2Reset();
+    };
+  });
+</script>
+</body>
+</html>
